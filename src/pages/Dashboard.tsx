@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Plane } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { useAuthUser } from "@/components/RequireAuth";
+import { SubscribePlans } from "@/components/SubscribePlans";
 
 export function Dashboard() {
   const user = useAuthUser();
@@ -34,11 +35,7 @@ export function Dashboard() {
       <main className="relative mx-auto max-w-3xl px-5 py-16">
         <div className="reveal is-visible">
           <h1 className="break-all text-4xl font-semibold text-foreground sm:text-5xl">Hi {user.email}</h1>
-          <div className="glass mt-8 rounded-3xl border border-dashed border-blush p-10 text-center">
-            <Plane className="mx-auto size-8 text-primary-glow" />
-            <p className="mt-4 text-lg font-medium text-foreground">你的航線追蹤儀表板即將上線 — 下一個里程碑會加上訂閱航線的功能。</p>
-            <p className="mt-2 text-sm text-muted-foreground">Your dashboard is coming soon. Route-subscription will be added in the next milestone.</p>
-          </div>
+          <SubscribePlans email={user.email ?? ""} />
         </div>
       </main>
     </div>
