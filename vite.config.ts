@@ -7,11 +7,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { tsconfigPaths: true },
-  define: {
-    // src/integrations/supabase/client.ts falls back to process.env when the VITE_* vars are
-    // missing; there is no `process` in the browser, so give it an empty object instead.
-    "process.env": {},
-  },
   build: {
     outDir: "dist",
   },
