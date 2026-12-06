@@ -9,7 +9,7 @@ import { Logo } from "@/components/Logo";
 type Mode = "signin" | "signup";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>): { mode?: Mode } => ({
+  validateSearch: (s: Record<string, unknown>): { mode?: Mode | undefined } => ({
     mode: s["mode"] === "signup" ? "signup" : undefined,
   }),
   head: () => ({ meta: [{ title: "Sign in — Flight Price Notifier" }] }),
