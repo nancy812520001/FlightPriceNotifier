@@ -19,9 +19,11 @@ export function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="relative min-h-screen overflow-hidden font-sans">
       <title>Dashboard — Flight Price Notifier</title>
-      <header className="border-b border-border">
+      <div aria-hidden className="petal -top-24 right-1/4 h-72 w-72 bg-blush/60" />
+      <div aria-hidden className="petal bottom-10 -left-24 h-80 w-80 bg-sage/20" />
+      <header className="relative border-b border-white/60 bg-white/40 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Logo />
           <Button variant="outline" onClick={handleSignOut} className="shrink-0">
@@ -29,10 +31,10 @@ export function Dashboard() {
           </Button>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-5 py-16">
+      <main className="relative mx-auto max-w-3xl px-5 py-16">
         <div className="reveal is-visible">
-          <h1 className="break-all text-3xl font-bold text-foreground sm:text-4xl">Hi {user.email}</h1>
-          <div className="mt-8 rounded-2xl border border-dashed border-primary/40 bg-primary/5 p-8 text-center">
+          <h1 className="break-all text-4xl font-semibold text-foreground sm:text-5xl">Hi {user.email}</h1>
+          <div className="glass mt-8 rounded-3xl border border-dashed border-blush p-10 text-center">
             <Plane className="mx-auto size-8 text-primary-glow" />
             <p className="mt-4 text-lg font-medium text-foreground">你的航線追蹤儀表板即將上線 — 下一個里程碑會加上訂閱航線的功能。</p>
             <p className="mt-2 text-sm text-muted-foreground">Your dashboard is coming soon. Route-subscription will be added in the next milestone.</p>

@@ -31,13 +31,15 @@ export function AuthPage({ mode }: { mode: Mode }) {
   }
 
   return (
-    <div className="relative min-h-screen bg-background font-sans">
+    <div className="relative min-h-screen overflow-hidden font-sans">
       <title>{isSignup ? "Sign up — Flight Price Notifier" : "Sign in — Flight Price Notifier"}</title>
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-80 w-[600px] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
+      <div aria-hidden className="petal -top-20 left-1/4 h-72 w-72 bg-blush/70" />
+      <div aria-hidden className="petal top-32 -right-24 h-80 w-80 bg-sky/80" />
+      <div aria-hidden className="petal bottom-0 -left-16 h-72 w-96 bg-sage/25" />
       <header className="relative mx-auto max-w-6xl px-5 py-5"><Logo /></header>
       <main className="relative mx-auto flex max-w-md flex-col px-5 pt-10">
-        <div className="reveal is-visible rounded-2xl border border-border bg-card/80 p-7">
-          <h1 className="text-2xl font-bold text-card-foreground">{isSignup ? "建立帳號 · Sign up" : "登入 · Sign in"}</h1>
+        <div className="reveal is-visible glass rounded-3xl border border-white/70 p-8">
+          <h1 className="text-3xl font-semibold text-card-foreground">{isSignup ? "建立帳號 · Sign up" : "登入 · Sign in"}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {isSignup ? "用 email 註冊，開始追蹤機票價格。" : "歡迎回來，登入查看你的航線。"}
           </p>

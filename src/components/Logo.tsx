@@ -3,8 +3,8 @@ import { Plane } from "lucide-react";
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight text-foreground">
-      <span className="grid size-8 place-items-center rounded-lg bg-primary/15 text-primary-glow ring-1 ring-primary/30">
+    <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-foreground">
+      <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-blush/80 to-sky text-primary-glow shadow-sm ring-1 ring-white/80">
         <Plane className="size-4" />
       </span>
       <span className="truncate">Flight Price Notifier</span>
