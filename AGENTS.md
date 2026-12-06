@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in lives at /auth; signed-in pages go under src/routes/_authenticated/ (client-only gate). Why: session is in browser storage.
+- Component files use PascalCase.tsx. Why: course convention the user follows.
+- Multi-table reads go through database RPC functions, reusing existing ones first. Why: user's Supabase practice.
