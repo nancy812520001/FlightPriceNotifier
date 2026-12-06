@@ -1,20 +1,10 @@
-# Pixel Perfect Replay
+# Flight Price Notifier
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/67c9f4bb-9b25-45ce-9baa-e221573d1401).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Set a route and a target price — get an email when the fare drops.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
@@ -44,5 +34,17 @@ npm run build   # static output in dist/
 ```
 
 `vercel.json` rewrites every path that is not a real file to `/index.html`, so deep links
-such as `/app` resolve client-side. On Vercel, set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_PUBLISHABLE_KEY` as environment variables (they are also read from `.env`).
+such as `/app` resolve client-side.
+
+## Supabase
+
+The app uses its own Supabase project for auth. The browser client in
+`src/integrations/supabase/client.ts` reads two variables (see `.env`):
+
+| Variable | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | the project's `sb_publishable_…` key (browser-safe, RLS-gated) |
+
+**On Vercel**, add both variables under Project Settings → Environment Variables
+(Production and Preview), then redeploy. Vite inlines them at build time.
