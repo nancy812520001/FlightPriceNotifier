@@ -1,18 +1,33 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import { createBrowserRouter, type RouteObject } from "react-router";
 
-export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
+import { RootLayout } from "@/components/RootLayout";
+import { RequireAuth } from "@/components/RequireAuth";
+import { NotFound } from "@/components/NotFound";
+import { RouteError } from "@/components/RouteError";
+import { LegacyAuthRedirect } from "@/components/LegacyAuthRedirect";
+import { Index } from "@/pages/Index";
+import { AuthPage } from "@/pages/Auth";
+import { Dashboard } from "@/pages/Dashboard";
 
-  const router = createRouter({
-    routeTree,
-    context: { queryClient },
-    scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
-    defaultPreloadStaleTime: 0,
-  });
+export const routes: RouteObject[] = [
+  {
+    path: "/",
+    element: <RootLayout />,
+    errorElement: <RouteError />,
+    children: [
+      { index: true, element: <Index /> },
+      { path: "sign-in", element: <AuthPage mode="signin" /> },
+      { path: "sign-up", element: <AuthPage mode="signup" /> },
+      // Old URL (/auth and /auth?mode=signup) kept working for existing links.
+      { path: "auth", element: <LegacyAuthRedirect /> },
+      {
+        // Client-only gate: the Supabase session lives in browser storage.
+        element: <RequireAuth />,
+        children: [{ path: "app", element: <Dashboard /> }],
+      },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+];
 
-  return router;
-};
+export const router = createBrowserRouter(routes);

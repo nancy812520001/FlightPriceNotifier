@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -8,17 +8,7 @@ import { Logo } from "@/components/Logo";
 
 type Mode = "signin" | "signup";
 
-export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>): { mode?: Mode | undefined } => ({
-    mode: s["mode"] === "signup" ? "signup" : undefined,
-  }),
-  head: () => ({ meta: [{ title: "Sign in — Flight Price Notifier" }] }),
-  component: AuthPage,
-});
-
-function AuthPage() {
-  const { mode: initial } = Route.useSearch();
-  const [mode, setMode] = useState<Mode>(initial ?? "signin");
+export function AuthPage({ mode }: { mode: Mode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -36,12 +26,13 @@ function AuthPage() {
     setBusy(false);
     if (error) return setError(error.message);
     const { data } = await supabase.auth.getSession();
-    if (data.session) navigate({ to: "/app", replace: true });
+    if (data.session) navigate("/app", { replace: true });
     else setError("請到信箱點擊確認連結後再登入。Check your email to confirm your account.");
   }
 
   return (
     <div className="relative min-h-screen bg-background font-sans">
+      <title>{isSignup ? "Sign up — Flight Price Notifier" : "Sign in — Flight Price Notifier"}</title>
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-80 w-[600px] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
       <header className="relative mx-auto max-w-6xl px-5 py-5"><Logo /></header>
       <main className="relative mx-auto flex max-w-md flex-col px-5 pt-10">
@@ -66,7 +57,7 @@ function AuthPage() {
           </form>
           <p className="mt-5 text-center text-sm text-muted-foreground">
             {isSignup ? "已經有帳號？" : "還沒有帳號？"}{" "}
-            <button type="button" className="font-medium text-primary-glow hover:underline" onClick={() => { setMode(isSignup ? "signin" : "signup"); setError(null); }}>
+            <button type="button" className="font-medium text-primary-glow hover:underline" onClick={() => { navigate(isSignup ? "/sign-in" : "/sign-up"); setError(null); }}>
               {isSignup ? "Sign in / 登入" : "Sign up / 註冊"}
             </button>
           </p>

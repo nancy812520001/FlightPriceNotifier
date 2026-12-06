@@ -1,18 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { BellRing, Radar, CalendarX2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Flight Price Notifier — 機票降價通知" },
-      { name: "description", content: "設定航線與目標價，機票降價就通知你。Set a route and a target price — we email you when the fare drops." },
-    ],
-  }),
-  component: Index,
-});
 
 const features = [
   { icon: Radar, title: "盯緊熱門航線", en: "Always-on route watching", body: "持續監控台北出發的熱門航線（東京、首爾），自動抓最低票價。" },
@@ -20,14 +10,15 @@ const features = [
   { icon: CalendarX2, title: "隨時取消", en: "Cancel anytime", body: "月訂閱制，不想用隨時停，沒有綁約。" },
 ];
 
-function Index() {
+export function Index() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background font-sans">
+      <title>Flight Price Notifier — 機票降價通知</title>
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl" />
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
         <Logo />
         <Button asChild className="shrink-0">
-          <Link to="/auth">Sign in / 登入</Link>
+          <Link to="/sign-in">Sign in / 登入</Link>
         </Button>
       </header>
 
@@ -42,7 +33,7 @@ function Index() {
             <p className="mt-3 text-base text-muted-foreground sm:text-lg">Set a route and a target price — we email you when the fare drops.</p>
             <div className="mt-10">
               <Button asChild size="lg">
-                <Link to="/auth" search={{ mode: "signup" }}>開始追蹤票價 · Get started</Link>
+                <Link to="/sign-up">開始追蹤票價 · Get started</Link>
               </Button>
             </div>
           </Reveal>
